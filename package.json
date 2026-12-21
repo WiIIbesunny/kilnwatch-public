@@ -1,0 +1,12 @@
+{
+  "name": "kilnwatch-local-firing-baseline",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Offline-first kiln firing log with descriptive duration baselines",
+  "scripts": {
+    "test": "node --test test/*.test.cjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

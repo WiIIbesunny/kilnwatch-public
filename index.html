@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f1e9">
+  <title>窑程 KilnWatch · 烧成记录与时长基线</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="窑程首页"><span class="brand-mark">窑</span><span><strong>窑程</strong><small>KILNWATCH · LOCAL FIRING LOG</small></span></a>
+    <nav aria-label="主导航"><a class="active" href="#dashboard">概览</a><a href="#history">烧成记录</a><a href="#about">关于与安全边界</a></nav>
+    <span class="local-badge"><i></i>仅保存在本机</span>
+  </header>
+
+  <main id="top">
+    <section class="hero" id="dashboard">
+      <div class="hero-copy">
+        <p class="eyebrow">给每次烧成留下可比较的基线</p>
+        <h1>别让“好像变慢了”<br>只停留在感觉里。</h1>
+        <p class="lede">记录窑炉和烧成程序的实际用时。样本够多后，窑程会提示某次烧成比同组历史基线偏慢——只做记录与比较，不替你诊断设备。</p>
+        <a class="primary-link" href="#new-firing">＋ 记录一次烧成 <span>→</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="sun"></div><div class="kiln"><div class="kiln-top"></div><div class="kiln-body"><span class="kiln-window"></span><span class="kiln-line"></span></div><div class="kiln-foot"></div></div><div class="heat h1"></div><div class="heat h2"></div><div class="heat h3"></div><span class="art-caption">持续记录 · 对比同窑同程序</span></div>
+    </section>
+
+    <section class="stats" aria-label="记录概览">
+      <article class="stat"><span class="stat-label">总烧成记录</span><strong id="stat-total">0</strong><small>所有窑炉</small></article>
+      <article class="stat"><span class="stat-label">已建立基线</span><strong id="stat-baselines">0</strong><small>当次至少有 3 条更早成功记录</small></article>
+      <article class="stat"><span class="stat-label">本地数据</span><strong class="stat-local">LOCAL</strong><small>不上传，不需账号</small></article>
+      <article class="stat"><span class="stat-label">需要留意</span><strong id="stat-alerts">0</strong><small>高于同组中位数 ≥ 15%</small></article>
+    </section>
+
+    <section class="section-grid">
+      <section class="panel trend-panel">
+        <div class="panel-head"><div><p class="eyebrow">DURATION TREND</p><h2>最近的烧成时长</h2></div><span class="legend"><i></i>成功记录</span></div>
+        <div id="trend-chart" class="chart" role="img" aria-label="最近烧成时长图表"></div>
+        <p class="chart-note">不同窑炉和程序的记录不直接互相比较。慢速提示只在同一窑炉、同一程序且至少有 3 次历史成功记录时出现。</p>
+      </section>
+      <section class="panel baseline-panel">
+        <div class="panel-head"><div><p class="eyebrow">BASELINE CHECK</p><h2>时长偏差</h2></div><span class="panel-icon">↗</span></div>
+        <div id="alert-list" class="alert-list"></div>
+      </section>
+    </section>
+
+    <section class="work-grid" id="new-firing">
+      <section class="panel form-panel">
+        <div class="panel-head"><div><p class="eyebrow">NEW ENTRY</p><h2>记录一次烧成</h2></div><span class="step-pill">01 / 记录</span></div>
+        <div class="quick-timer">
+          <div class="timer-title"><strong>一键计时</strong><span>开始与结束时各点一次</span></div>
+          <div class="timer-start"><input id="timer-kiln" maxlength="80" placeholder="窑炉名称" aria-label="计时窑炉名称"><input id="timer-profile" maxlength="80" placeholder="程序标识" aria-label="计时程序标识"><button id="start-timer" class="button primary" type="button">开始计时 <span>→</span></button></div>
+          <div id="active-timers" class="active-timers"></div>
+        </div>
+        <div class="manual-label">或补录已经完成的烧成</div>
+        <form id="firing-form">
+          <div class="form-row"><label>窑炉名称<input name="kiln" maxlength="80" placeholder="例如：工作室电窑 A" required></label><label>程序 / 曲线标识<input name="profile" maxlength="80" placeholder="例如：Cone 6 Slow" required></label></div>
+          <div class="form-row"><label>开始时间<input name="startedAt" type="datetime-local" required></label><label>结束时间<input name="endedAt" type="datetime-local" required></label></div>
+          <div class="form-row"><label>结果<select name="result"><option value="success">完成</option><option value="aborted">中止 / 异常结束</option><option value="unknown">暂不确定</option></select></label><label>装窑备注（可选）<input name="loadNote" maxlength="120" placeholder="例如：半窑，主要是小件"></label></div>
+          <label>备注（可选）<textarea name="note" rows="2" maxlength="500" placeholder="停电、环境、调整等你认为会影响比较的背景"></textarea></label>
+          <div class="form-foot"><span id="duration-preview">填写时间后自动计算时长</span><button class="button primary" type="submit">保存记录 <span>→</span></button></div>
+        </form>
+      </section>
+      <aside class="panel how-panel">
+        <p class="eyebrow">HOW IT WORKS</p><h2>让记录逐渐变成参照</h2>
+        <ol class="steps"><li><b>01</b><span><strong>固定分组</strong><small>窑炉名与程序标识要保持一致，系统才会比较。</small></span></li><li><b>02</b><span><strong>先积累记录</strong><small>少于 3 次历史成功记录时，不给偏差判断。</small></span></li><li><b>03</b><span><strong>看偏差，不猜原因</strong><small>只显示实际时长与中位数差异；由你自行核对烧成背景。</small></span></li></ol>
+        <button class="button ghost full" id="load-demo" type="button">载入合成演示记录</button>
+      </aside>
+    </section>
+
+    <section class="panel history-panel" id="history">
+      <div class="panel-head history-head"><div><p class="eyebrow">FIRING HISTORY</p><h2>烧成记录</h2></div><div class="history-actions"><label class="button ghost file-button">导入 CSV<input id="import-csv" type="file" accept=".csv,text/csv"></label><button id="export-csv" class="button ghost" type="button">导出 CSV</button><button id="clear-data" class="button text-button" type="button">清空记录</button></div></div>
+      <div class="table-wrap"><table><thead><tr><th>日期</th><th>窑炉</th><th>程序</th><th>用时</th><th>结果</th><th>记录 / 偏差</th><th></th></tr></thead><tbody id="history-body"></tbody></table></div>
+      <div id="empty-state" class="empty-state"><div class="empty-icon">◷</div><h3>还没有烧成记录</h3><p>从上面的表单添加第一条，或载入合成演示数据看看基线比较怎么工作。</p></div>
+    </section>
+
+    <section id="about" class="notice"><div class="notice-mark">i</div><div><strong>这不是窑炉安全监控或维修诊断软件。</strong><p>窑程只对你输入的记录做描述性比较，不读取控制器、不预测故障，也不判断电热丝寿命。烧成时长会受装窑、程序、环境、电力和设备等因素影响；请遵循窑炉制造商说明，并由合格人员判断设备状况。数据仅存于当前浏览器的本机存储；清除浏览器数据会删除记录，请定期导出备份。</p></div></section>
+  </main>
+  <footer><span>窑程 KilnWatch · 实验性本地工具</span><span>没有账户 · 没有云端 · 没有自动控制</span></footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="src/core.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>
